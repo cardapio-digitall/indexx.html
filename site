@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Espiritual – Igreja Quadrangular</title>
+  <!--
+    Página inicial do guia espiritual.
+    Esta versão foi projetada para transmitir profissionalismo com uma estética premium: layout silencioso, tipografia elegante
+    e cores suaves. O cabeçalho contém a navegação para todas as seções do site. O corpo apresenta uma mensagem acolhedora
+    e um versículo do dia carregado de forma dinâmica pelo JavaScript. Tudo foi pensado para acolher pessoas em momentos
+    de angústia ou indecisão, sem apelar para técnicas manipulativas.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+  <header class="header premium">
+    <div class="container nav-wrapper">
+      <h1 class="logo">Igreja Quadrangular</h1>
+      <nav class="nav">
+        <a href="index.html" class="active">Início</a>
+        <a href="bible.html">Bíblia</a>
+        <a href="feelings.html">Sentimentos</a>
+        <a href="about.html">Sobre</a>
+      </nav>
+    </div>
+  </header>
+  <main class="main-content container">
+    <section class="hero">
+      <h2>Encontre Paz e Esperança</h2>
+      <p>Bem‑vindo(a). Este site oferece orientação espiritual através da Palavra de Deus, com uma experiência limpa e acessível.</p>
+    </section>
+    <section class="verse-section">
+      <h3>Versículo do dia</h3>
+      <div id="verse-display" class="verse-display">
+        <!-- Versículo carregado via JS -->
+        <p>Carregando...</p>
+      </div>
+    </section>
+    <section class="cta-section">
+      <p>Não sabe por onde começar? Experimente buscar por um sentimento específico ou consulte um versículo que lhe venha à mente.</p>
+      <div class="cta-buttons">
+        <a class="btn" href="feelings.html">Buscar por sentimento</a>
+        <a class="btn secondary" href="bible.html">Pesquisar na Bíblia</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>Que a esperança e a paz acompanhem você em cada passo.</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultar Bíblia – Guia Espiritual</title>
+  <!--
+    Página de pesquisa bíblica. Permite aos usuários procurar passagens pelo formato
+    "Livro Capítulo:Versículo" (ex.: João 3:16) e exibe o texto completo utilizando a API bible-api.com.
+    A interface é refinada para parecer uma ferramenta profissional: input grande, botões discretos
+    e mensagens claras de erro ou sucesso. A navegação no topo mantém a consistência visual com as outras páginas.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="bible">
+  <header class="header premium">
+    <div class="container nav-wrapper">
+      <h1 class="logo">Igreja Quadrangular</h1>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="bible.html" class="active">Bíblia</a>
+        <a href="feelings.html">Sentimentos</a>
+        <a href="about.html">Sobre</a>
+      </nav>
+    </div>
+  </header>
+  <main class="main-content container">
+    <section class="page-heading">
+      <h2>Consultar Bíblia</h2>
+      <p>Digite o livro, capítulo e versículo (por exemplo: João 3:16) e pressione Enter ou clique em "Buscar".</p>
+    </section>
+    <form id="bible-form" class="form-large">
+      <input type="text" id="bible-query" placeholder="Livro Capítulo:Versículo" aria-label="Consulta de passagem bíblica" required>
+      <button type="submit" class="btn">Buscar</button>
+    </form>
+    <section id="bible-result" class="result-box">
+      <!-- Os resultados serão exibidos aqui -->
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>“A tua palavra é lâmpada para os meus pés e luz para o meu caminho.” Salmos 119:105</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar por Sentimento – Guia Espiritual</title>
+  <!--
+    Página que permite aos usuários buscar conforto a partir de sentimentos.
+    O visitante escreve uma palavra ou pequena frase (ex.: “estou com medo”) e o site responde
+    com uma mensagem acolhedora e versículos relacionados. O design valoriza a clareza,
+    com foco no campo de busca e no resultado bem separado.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="feelings">
+  <header class="header premium">
+    <div class="container nav-wrapper">
+      <h1 class="logo">Igreja Quadrangular</h1>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="bible.html">Bíblia</a>
+        <a href="feelings.html" class="active">Sentimentos</a>
+        <a href="about.html">Sobre</a>
+      </nav>
+    </div>
+  </header>
+  <main class="main-content container">
+    <section class="page-heading">
+      <h2>Encontre palavras para o seu coração</h2>
+      <p>Digite uma emoção ou pequena frase para receber versos e mensagens de esperança.</p>
+    </section>
+    <form id="feelings-form" class="form-large">
+      <input type="text" id="feelings-query" placeholder="Ex.: estou com medo" aria-label="Busca por sentimento" required>
+      <button type="submit" class="btn">Buscar</button>
+    </form>
+    <section id="feelings-result" class="result-box">
+      <!-- O conteúdo gerado será inserido aqui -->
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>“O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido.” Salmos 34:18</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre – Guia Espiritual</title>
+  <!--
+    Página sobre o projeto. Descreve a missão e os valores da iniciativa
+    de forma honesta e acolhedora. Mantém a estética premium e minimalista do site.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+  <header class="header premium">
+    <div class="container nav-wrapper">
+      <h1 class="logo">Igreja Quadrangular</h1>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="bible.html">Bíblia</a>
+        <a href="feelings.html">Sentimentos</a>
+        <a href="about.html" class="active">Sobre</a>
+      </nav>
+    </div>
+  </header>
+  <main class="main-content container">
+    <section class="page-heading">
+      <h2>Sobre este projeto</h2>
+    </section>
+    <article class="about-text">
+      <p>
+        Este site foi criado para servir de guia espiritual a quem busca conforto em momentos de medo, ansiedade, tristeza ou solidão.
+        Aqui, a Palavra de Deus é apresentada de maneira simples e acessível, sem manipulações. Nosso compromisso é entregar
+        acolhimento e esperança, lembrando que cada versículo é uma luz para quem busca direção.
+      </p>
+      <p>
+        Valorizamos princípios de <strong>ética</strong> e <strong>empatia</strong>. Não há espaço para técnicas manipulativas.
+        A intenção é reduzir o sofrimento e ajudar a fortalecer a fé através da leitura e reflexão. Você encontrará versículos
+        relevantes e comentários humanos, escritos com cuidado para transmitir paz.
+      </p>
+      <p>
+        A <strong>Igreja Quadrangular</strong> inspira este trabalho. Seguimos a missão de viver e compartilhar os ensinamentos
+        de Jesus Cristo, promovendo amor, serviço e esperança em cada página. Que esta plataforma seja uma extensão desse
+        compromisso.
+      </p>
+      <p>
+        Respire fundo, leia com calma e permita que a Palavra de Deus toque o seu coração.
+      </p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>“Venham a mim todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.” Mateus 11:28</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo – Guia Espiritual</title>
+  <!--
+    Página de administração local (opcional). Aqui, você pode visualizar estatísticas de
+    visitas por página (armazenadas no localStorage) e gerenciar o mapeamento de sentimentos.
+    Por ser um site estático, os dados são salvos apenas no seu navegador. Este recurso
+    serve para que você teste personalizações sem necessidade de servidor.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+  <header class="header premium">
+    <div class="container nav-wrapper">
+      <h1 class="logo">Igreja Quadrangular</h1>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="bible.html">Bíblia</a>
+        <a href="feelings.html">Sentimentos</a>
+        <a href="about.html">Sobre</a>
+        <a href="admin.html" class="active">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main class="main-content container">
+    <section class="page-heading">
+      <h2>Painel Administrativo (Local)</h2>
+      <p>Estas métricas são guardadas apenas no seu navegador. Para estatísticas reais, integre uma solução de analytics.</p>
+    </section>
+    <section id="stats" class="result-box">
+      <!-- Estatísticas preenchidas pelo JS -->
+    </section>
+    <section class="admin-editor">
+      <h3>Gerenciar sentimentos</h3>
+      <div id="feelings-list">
+        <!-- Lista de sentimentos --></div>
+      <h4>Adicionar novo sentimento</h4>
+      <form id="add-feeling-form" class="form-large">
+        <input type="text" id="new-feeling-key" placeholder="Sentimento (ex.: gratidão)" required>
+        <input type="text" id="new-feeling-verses" placeholder="Versículos (separados por vírgula)" required>
+        <input type="text" id="new-feeling-message" placeholder="Mensagem acolhedora" required>
+        <button type="submit" class="btn">Adicionar</button>
+      </form>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>Ferramenta de teste local. Para contagens reais de visitantes, use um serviço de analytics.</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+/*
+  Estilos para o guia espiritual em sua versão premium.
+  O design segue a estética silenciosa e sofisticada recomendada por especialistas em branding minimalista:
+  uso de cores claras, tipografia elegante (Inter e Playfair Display) e espaçamentos generosos.
+  A paleta usa um fundo neutro, texto escuro e um roxo suave como cor de destaque para transmitir serenidade e confiança【914507956268039†L60-L90】.
+*/
+
+/* Variáveis de tema */
+:root {
+  --background: #f7f7f5;
+  --foreground: #262626;
+  --accent: #6c63ff;
+  --accent-hover: #524ad8;
+  --muted: #555;
+  --border: #e6e6e6;
+  --radius: 8px;
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+}
+
+/* Reset básico */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+}
+
+/* Estrutura geral */
+.container {
+  width: 90%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.header {
+  background-color: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.7rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  transition: background-color 0.3s, color 0.3s;
+  font-weight: 500;
+}
+
+.nav a.active,
+.nav a:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+/* Conteúdo principal */
+.main-content {
+  padding: 2rem 0 4rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.hero h2 {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.verse-section {
+  background-color: #fff;
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+
+.verse-section h3 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.verse-display p {
+  font-size: 1.1rem;
+}
+
+.cta-section {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  background-color: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn.secondary {
+  background-color: #fff;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.btn.secondary:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+/* Títulos de página */
+.page-heading {
+  margin-bottom: 1.5rem;
+}
+
+.page-heading h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* Formulários */
+.form-large {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-large input[type="text"] {
+  flex: 1 1 280px;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+.form-large button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.form-large button:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Caixas de resultado */
+.result-box {
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  min-height: 100px;
+}
+
+.result-box h4 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.result-box p {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+
+.result-box .verse {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-left: 4px solid var(--accent);
+  background-color: #fafafa;
+}
+
+.result-box .verse strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* About text */
+.about-text p {
+  margin-bottom: 1rem;
+  max-width: 800px;
+  font-size: 1.05rem;
+  color: var(--foreground);
+}
+
+/* Footer */
+.footer {
+  background-color: #fff;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer p {
+  max-width: 600px;
+  margin: 0 auto;
+}
+// script.js – interatividade do Guia Espiritual (versão premium)
+//
+// Este arquivo coordena a funcionalidade principal do site: carregar um versículo
+// aleatório na página inicial, consultar passagens bíblicas, procurar mensagens
+// e versículos baseados em sentimentos, e gerenciar um pequeno painel de admin
+// local (caso seja incluído). As chamadas à API bible-api.com são feitas
+// diretamente do navegador, pois o serviço oferece suporte a CORS.
+
+document.addEventListener('DOMContentLoaded', () => {
+  const currentPage = document.body.dataset.page;
+  // Incrementa estatísticas locais por página
+  incrementPageVisit(currentPage);
+
+  // Home: carregar versículo do dia
+  if (document.getElementById('verse-display')) {
+    fetchRandomVerse();
+  }
+
+  // Página da bíblia
+  const bibleForm = document.getElementById('bible-form');
+  if (bibleForm) {
+    bibleForm.addEventListener('submit', handleBibleSearch);
+  }
+
+  // Página de sentimentos
+  const feelingsForm = document.getElementById('feelings-form');
+  if (feelingsForm) {
+    feelingsForm.addEventListener('submit', handleFeelingsSearch);
+  }
+
+  // Painel admin (não incluído nestas páginas, mas suportado se adicionado)
+  if (currentPage === 'admin') {
+    displayAdminStats();
+    renderFeelingsEditor();
+    const addForm = document.getElementById('add-feeling-form');
+    if (addForm) {
+      addForm.addEventListener('submit', addFeeling);
+    }
+  }
+});
+
+/**
+ * Carrega um versículo aleatório da API e o exibe no elemento #verse-display.
+ */
+async function fetchRandomVerse() {
+  const display = document.getElementById('verse-display');
+  if (!display) return;
+  try {
+    const response = await fetch('https://bible-api.com/data/almeida/random');
+    if (!response.ok) throw new Error('Falha ao buscar versículo');
+    const data = await response.json();
+    const verse = data.random_verse;
+    display.innerHTML = `<p><em>${verse.book} ${verse.chapter}:${verse.verse}</em><br>${verse.text}</p>`;
+  } catch (error) {
+    display.textContent = 'Não foi possível carregar o versículo. Tente novamente mais tarde.';
+  }
+}
+
+/**
+ * Processa a pesquisa na página bíblica.
+ */
+async function handleBibleSearch(event) {
+  event.preventDefault();
+  const input = document.getElementById('bible-query');
+  const resultBox = document.getElementById('bible-result');
+  const query = input.value.trim();
+  if (!query) return;
+  resultBox.innerHTML = '<p>Buscando...</p>';
+  try {
+    const url = `https://bible-api.com/${encodeURIComponent(query)}?translation=almeida`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Erro ao consultar a API');
+    const data = await res.json();
+    if (data.error) {
+      resultBox.innerHTML = '<p>Passagem não encontrada. Verifique o formato e tente novamente.</p>';
+      return;
+    }
+    let html = `<h4>${data.reference}</h4>`;
+    data.verses.forEach(v => {
+      html += `<p><em>${v.book_name} ${v.chapter}:${v.verse}</em><br>${v.text}</p>`;
+    });
+    resultBox.innerHTML = html;
+  } catch (_) {
+    resultBox.innerHTML = '<p>Ocorreu um erro na pesquisa. Por favor, tente novamente.</p>';
+  }
+}
+
+/**
+ * Processa a busca por sentimento.
+ */
+async function handleFeelingsSearch(event) {
+  event.preventDefault();
+  const input = document.getElementById('feelings-query');
+  const resultBox = document.getElementById('feelings-result');
+  const text = input.value.trim();
+  if (!text) return;
+  resultBox.innerHTML = '<p>Processando...</p>';
+  const feelingsMap = getFeelingsMap();
+  // Normaliza a entrada para comparação ignorando acentos
+  const normalized = text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  let foundKey = null;
+  Object.keys(feelingsMap).forEach(key => {
+    const keyNormalized = key.normalize('NFD').replace(/\p{Diacritic}/gu, '');
+    if (normalized.includes(keyNormalized)) {
+      foundKey = key;
+    }
+  });
+  if (!foundKey) {
+    resultBox.innerHTML = '<p>Sentimento não reconhecido. Use palavras como medo, ansiedade, tristeza, solidão, fé ou esperança.</p>';
+    return;
+  }
+  const { verses, message } = feelingsMap[foundKey];
+  let html = `<h4>${capitalizeFirstLetter(foundKey)}</h4>`;
+  html += `<p>${message}</p>`;
+  for (const ref of verses) {
+    try {
+      const verseData = await fetchVerse(ref);
+      html += formatVerseHtml(verseData);
+    } catch (_) {
+      html += `<p>Não foi possível carregar ${ref}. Tente novamente mais tarde.</p>`;
+    }
+  }
+  resultBox.innerHTML = html;
+}
+
+/**
+ * Consulta a API para obter um versículo específico.
+ */
+async function fetchVerse(reference) {
+  const res = await fetch(`https://bible-api.com/${encodeURIComponent(reference)}?translation=almeida`);
+  if (!res.ok) throw new Error('Erro ao buscar versículo');
+  const data = await res.json();
+  if (data.error) throw new Error('Versículo não encontrado');
+  return data;
+}
+
+/**
+ * Formata um versículo para inserção em HTML.
+ */
+function formatVerseHtml(data) {
+  let html = '';
+  data.verses.forEach(v => {
+    html += `<div class="verse"><strong>${v.book_name} ${v.chapter}:${v.verse}</strong>${v.text}</div>`;
+  });
+  return html;
+}
+
+/**
+ * Capitaliza a primeira letra da string.
+ */
+function capitalizeFirstLetter(str) {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Persistência local e estatísticas                                   */
+/* ------------------------------------------------------------------ */
+
+// Incrementa a visita de cada página no localStorage
+function incrementPageVisit(page) {
+  if (!page) return;
+  const key = `visits_${page}`;
+  const current = parseInt(localStorage.getItem(key) || '0', 10);
+  localStorage.setItem(key, current + 1);
+}
+
+function getVisitStats() {
+  const pages = ['index', 'bible', 'feelings', 'about', 'admin'];
+  const stats = {};
+  pages.forEach(p => {
+    stats[p] = parseInt(localStorage.getItem(`visits_${p}`) || '0', 10);
+  });
+  return stats;
+}
+
+function displayAdminStats() {
+  const container = document.getElementById('stats');
+  if (!container) return;
+  const stats = getVisitStats();
+  let html = '<h3>Estatísticas de Visitas (Local)</h3><ul>';
+  Object.keys(stats).forEach(page => {
+    html += `<li><strong>${capitalizeFirstLetter(page)}:</strong> ${stats[page]}</li>`;
+  });
+  html += '</ul>';
+  container.innerHTML = html;
+}
+
+// Mapeamento padrão de sentimentos
+const defaultFeelingsMap = {
+  'medo': {
+    verses: ['Salmos 23:4', 'Isaías 41:10', 'Salmos 27:1'],
+    message: 'Lembre‑se: Deus é o seu refúgio e proteção. Ele está com você em todos os momentos.'
+  },
+  'ansiedade': {
+    verses: ['Filipenses 4:6-7', 'Mateus 6:34', '1 Pedro 5:7'],
+    message: 'Respire profundamente e entregue suas preocupações a Deus. Ele cuida de você com amor.'
+  },
+  'tristeza': {
+    verses: ['Salmos 34:18', 'Mateus 11:28', 'Apocalipse 21:4'],
+    message: 'Deus se aproxima dos corações quebrantados; Ele enxugará cada lágrima.'
+  },
+  'solidao': {
+    verses: ['Hebreus 13:5', 'Salmos 25:16', 'Salmos 68:6'],
+    message: 'Você nunca está sozinho; Deus prometeu nunca abandoná‑lo e coloca pessoas certas ao seu lado.'
+  },
+  'fé': {
+    verses: ['Hebreus 11:1', 'Romanos 10:17', 'Marcos 11:24'],
+    message: 'A fé é a certeza das coisas que esperamos. Fortaleça‑se no ouvir da Palavra e confie nas promessas.'
+  },
+  'esperança': {
+    verses: ['Romanos 15:13', 'Jeremias 29:11', 'Salmos 42:11'],
+    message: 'Há sempre esperança em Deus. Seus planos são de paz, para lhe dar um futuro cheio de esperança.'
+  }
+};
+
+// Recupera mapeamento de sentimentos salvo ou devolve o padrão
+function getFeelingsMap() {
+  const stored = localStorage.getItem('feelingsMap');
+  if (stored) {
+    try {
+      return JSON.parse(stored);
+    } catch (e) {
+      return defaultFeelingsMap;
+    }
+  }
+  return defaultFeelingsMap;
+}
+
+function setFeelingsMap(map) {
+  localStorage.setItem('feelingsMap', JSON.stringify(map));
+}
+
+function renderFeelingsEditor() {
+  const container = document.getElementById('feelings-list');
+  if (!container) return;
+  const map = getFeelingsMap();
+  let html = '';
+  Object.keys(map).forEach(key => {
+    const entry = map[key];
+    html += `<div class="feeling-item" data-key="${key}">
+      <strong>${capitalizeFirstLetter(key)}</strong>
+      <p><em>Versículos:</em> ${entry.verses.join(', ')}</p>
+      <p><em>Mensagem:</em> ${entry.message}</p>
+      <button onclick="deleteFeeling('${key}')">Remover</button>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function addFeeling(event) {
+  event.preventDefault();
+  const keyInput = document.getElementById('new-feeling-key');
+  const versesInput = document.getElementById('new-feeling-verses');
+  const messageInput = document.getElementById('new-feeling-message');
+  const key = keyInput.value.trim().toLowerCase();
+  const verses = versesInput.value.split(',').map(v => v.trim()).filter(Boolean);
+  const message = messageInput.value.trim();
+  if (!key || verses.length === 0 || !message) return;
+  const map = getFeelingsMap();
+  map[key] = { verses, message };
+  setFeelingsMap(map);
+  keyInput.value = '';
+  versesInput.value = '';
+  messageInput.value = '';
+  renderFeelingsEditor();
+}
+
+function deleteFeeling(key) {
+  const map = getFeelingsMap();
+  if (!map[key]) return;
+  delete map[key];
+  setFeelingsMap(map);
+  renderFeelingsEditor();
+}
